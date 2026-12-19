@@ -28,10 +28,10 @@ CREATE TABLE events (
   category varchar(100) NOT NULL,
   date timestamptz NOT NULL,
   location varchar(255) NOT NULL,
-  total_seats integer NOT NULL CHECK (total_seats > 0),
-  available_seats integer NOT NULL,
+  total_seats int NOT NULL CHECK (total_seats > 0),
+  available_seats int NOT NULL,
   price numeric(10, 2) NOT NULL CHECK (price >= 0),
-  organizer_id integer NOT NULL REFERENCES users (id),
+  organizer_id int NOT NULL REFERENCES users (id),
   created_at timestamptz NOT NULL DEFAULT NOW(),
   updated_at timestamptz NOT NULL DEFAULT NOW(),
   CHECK (
@@ -57,9 +57,9 @@ VALUES
 -- create booking table
 CREATE TABLE bookings (
   id SERIAL PRIMARY KEY,
-  event_id integer NOT NULL REFERENCES events (id),
-  attendee_id integer NOT NULL REFERENCES users (id),
-  tickets_booked integer NOT NULL CHECK (tickets_booked >= 1),
+  event_id int NOT NULL REFERENCES events (id),
+  attendee_id int NOT NULL REFERENCES users (id),
+  tickets_booked int NOT NULL CHECK (tickets_booked >= 1),
   total_price numeric(10, 2) NOT NULL CHECK (total_price >= 0),
   status varchar(20) NOT NULL DEFAULT 'confirmed' CHECK (status IN ('confirmed', 'cancelled')),
   created_at timestamptz NOT NULL DEFAULT NOW(),
@@ -93,3 +93,21 @@ VALUES
   (13, 107, 3, 2, 1200.00, 'confirmed'),
   (14, 107, 5, 2, 1200.00, 'confirmed'),
   (15, 107, 1, 1, 600.00, 'confirmed');
+
+
+-- Query 1: Booking history (including cancelled bookings)
+SELECT
+  b.id AS booking_id,
+  u.name AS attendee_name,
+  e.id AS event_id,
+  e.title AS event_title,
+  b.tickets_booked AS tickets_booked,
+  b.total_price AS total_price,
+  b.status AS status
+FROM
+  bookings AS b
+  INNER JOIN users AS u ON b.attendee_id = u.id
+  INNER JOIN events AS e ON b.event_id = e.id
+ORDER BY
+  b.id ASC;
+
