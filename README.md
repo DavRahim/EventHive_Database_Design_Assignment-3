@@ -96,52 +96,7 @@ The organizer relationship is separate from attendance-related bookings.
 
 ## ERD
 
-The following Mermaid ERD can be rendered by GitHub or imported into an ERD-compatible diagram tool.
-
-```mermaid
-erDiagram
-    users ||--o{ events : organizes
-    users ||--o{ bookings : makes
-    events ||--o{ bookings : receives
-
-    users {
-        BIGSERIAL id PK
-        VARCHAR name "NOT NULL"
-        VARCHAR email UK "NOT NULL"
-        VARCHAR password "hashed; NOT NULL"
-        VARCHAR role "CHECK attendee/organizer; default attendee"
-        TIMESTAMPTZ created_at "NOT NULL; default NOW()"
-        TIMESTAMPTZ updated_at "NOT NULL; updated on change"
-    }
-
-    events {
-        BIGSERIAL id PK
-        VARCHAR title "NOT NULL; nonunique"
-        TEXT description "NOT NULL"
-        VARCHAR category "NOT NULL"
-        TIMESTAMPTZ date "NOT NULL"
-        VARCHAR location "NOT NULL"
-        INTEGER total_seats "NOT NULL; > 0"
-        INTEGER available_seats "NOT NULL; 0 to total_seats"
-        NUMERIC price "10,2; NOT NULL; >= 0"
-        BIGINT organizer_id FK "NOT NULL"
-        TIMESTAMPTZ created_at "NOT NULL; default NOW()"
-        TIMESTAMPTZ updated_at "NOT NULL; updated on change"
-    }
-
-    bookings {
-        BIGSERIAL id PK
-        BIGINT event_id FK "NOT NULL"
-        BIGINT attendee_id FK "NOT NULL"
-        INTEGER tickets_booked "NOT NULL; > 0"
-        NUMERIC total_price "10,2; NOT NULL; >= 0"
-        VARCHAR status "confirmed/cancelled; default confirmed"
-        TIMESTAMPTZ created_at "NOT NULL; default NOW()"
-        TIMESTAMPTZ updated_at "NOT NULL; updated on change"
-    }
-```
-
-**Additional rules:** The event must be organized by a user whose `role` is `organizer`; an organizer cannot book their own event; new events start fully available; booking/cancellation adjusts available seats; and `updated_at` refreshes on updates. These rules require enforcement beyond the graphic itself.
+[EventHive Event Ticket Booking System ERD](https://drawsql.app/teams/mohammad-abdur/diagrams/eventhive)
 
 ---
 
