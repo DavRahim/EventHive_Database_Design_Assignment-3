@@ -153,9 +153,12 @@ The four queries are in [`queries.sql`](queries.sql), in the required order, eac
 
 ## Viva Video
 
-**Video submission link:** [Add your publicly accessible Google Drive or YouTube (unlisted/public) video link here]
+**Video submission link:** [(https://drive.google.com/drive/folders/1q6zifXbNoMLIyicYhwQ-N6eJ1SwSimqY?usp=drive_link)]
 
-In your video, explain the three tables, keys and relationships, the booking/cancellation rules, and what each of the four SQL queries does.
+1. **Primary keys ** What is a primary key? What properties must it have, and why do they matter when identifying a row?
+2. **Foreign keys.** What is a foreign key? How does it help maintain valid relationships between tables?
+3. **Filtering.** How do `WHERE` and `HAVING` differ? Explain what each clause filters and when it applies in a grouped query.
+4. **Joins.** How do `INNER JOIN` and `LEFT JOIN` differ? Explain what each returns when a row in the left table has no match in the right table.
 
 ---
 
